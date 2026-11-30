@@ -18,3 +18,15 @@ print("age",p_age)
 
 depart = p1.dept
 print("department =",depart)
+
+class circle:
+    def __init__(self,radius,pi=3.14):
+        self.radius = radius
+        self.pi = pi
+    def calculate_area(self):
+        return self.pi*self.radius*self.radius
+
+radius = int(input("enter radius:"))
+c= circle(radius)
+print("area of circle =",c)
+
