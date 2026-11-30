@@ -28,5 +28,5 @@ class circle:
 
 radius = int(input("enter radius:"))
 c= circle(radius)
-print("area of circle =",c)
+print("area of circle =",c.calculate_area)
 
