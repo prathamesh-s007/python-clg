@@ -1,35 +1,88 @@
+
 class Student:
-    def __init__(self, name, roll_no, marks):
-        self.name = name
+    def __init__(self, roll_no, name, age, course):
         self.roll_no = roll_no
-        self.marks = marks
+        self.name = name
+        self.age = age
+        self.course = course
 
     def display(self):
-        print("Name:", self.name)
         print("Roll No:", self.roll_no)
-        print("Marks:", self.marks)
+        print("Name:", self.name)
+        print("Age:", self.age)
+        print("Course:", self.course)
+        print("----------------------")
 
-class StudentMgmtSystem:
+
+class StudentManagement:
     def __init__(self):
-        self.students_list = []
+        self.students = []
 
-    def add_student(self, name, roll_no, marks):
-        student = Student(name, roll_no, marks)
-        self.students_list.append(student)
-        return True
+    def add_student(self):
+        roll = input("Enter Roll Number: ")
+        name = input("Enter Name: ")
+        age = input("Enter Age: ")
+        course = input("Enter Course: ")
 
-    def display_students(self):
-        if not self.students_list:
-            print("No students found.")
-            return
-        for student in self.students_list:
-            student.display()
+        student = Student(roll, name, age, course)
+        self.students.append(student)
 
-r
-def main():
-    system = StudentMgmtSystem()
-    system.add_student("Saksham", 1, 34)
-    system.display_students()
+        print("Student Added Successfully!")
 
-if __name__ == "__main__":
-    main()
+    def view_students(self):
+        if len(self.students) == 0:
+            print("No Students Found!")
+        else:
+            for student in self.students:
+                student.display()
+
+    def search_student(self):
+        roll = input("Enter Roll Number: ")
+
+        for student in self.students:
+            if student.roll_no == roll:
+                print("Student Found!")
+                student.display()
+                return
+
+        print("Student Not Found!")
+
+    def delete_student(self):
+        roll = input("Enter Roll Number: ")
+
+        for student in self.students:
+            if student.roll_no == roll:
+                self.students.remove(student)
+                print("Student Deleted Successfully!")
+                return
+
+        print("Student Not Found!")
+
+
+# Main Program
+sms = StudentManagement()
+
+while True:
+    print("\n===== STUDENT MANAGEMENT SYSTEM =====")
+    print("1. Add Student")
+    print("2. View Students")
+    print("3. Search Student")
+    print("4. Delete Student")
+    print("5. Exit")
+
+    choice = input("Enter Your Choice: ")
+
+    if choice == "1":
+        sms.add_student()
+    elif choice == "2":
+        sms.view_students()
+    elif choice == "3":
+        sms.search_student()
+    elif choice == "4":
+        sms.delete_student()
+    elif choice == "5":
+        print("Thank You!")
+        break
+    else:
+        print("Invalid Choice!")
+1
